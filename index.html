@@ -9,7 +9,7 @@
 :root{--bg:#ecebe7;--panel:#fbfaf7;--ink:#1b1b1b;--mut:#6d6a63;--line:#d9d6ce;--acc:#35579C;--paste:#dddbd5}
 @media(prefers-color-scheme:dark){:root{--bg:#161616;--panel:#202020;--ink:#eee;--mut:#9b9890;--line:#373737;--acc:#7d9ae0;--paste:#2b2b2b}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:1fr 300px;height:100vh;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:1fr 316px;height:100vh;overflow:hidden}
 button,select,input{font:inherit;color:inherit}
 button,select,input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:4px 7px}
 [hidden]{display:none!important}button:disabled{opacity:.4;cursor:default}
@@ -43,32 +43,32 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 </main>
 <style>
 aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:0 0 40px;min-height:0;font-size:12px}
-aside button,aside select,aside input[type=number]{border-radius:0;padding:3px 5px;min-height:24px}
-aside section{padding:10px 10px 8px;border-bottom:4px solid var(--bg)}
-aside h2{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 8px;font-weight:600;display:flex;align-items:center;gap:6px}
+aside button,aside select,aside input[type=number]{border-radius:0;padding:3px 5px;min-height:26px}
+aside section{padding:22px 16px 20px;border-bottom:8px solid var(--bg)}
+aside h2{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 16px;font-weight:600;display:flex;align-items:center;gap:6px}
 .ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square}
 h2 .ic{color:var(--acc)}
-.row{display:flex;gap:0;margin-bottom:7px}.row>*{flex:1}.row>button+button{margin-left:-1px}
-.sl{display:grid;grid-template-columns:auto 1fr auto;gap:2px 6px;margin-bottom:7px;align-items:center}
+.row{display:flex;gap:0;margin-bottom:13px}.row>*{flex:1}.row>button+button{margin-left:-1px}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:7px 7px;margin:4px 0 18px;align-items:center}
 .sl input{grid-column:1/-1;width:100%;accent-color:var(--acc);margin:0;height:16px}
 .sl output{color:var(--mut);font-variant-numeric:tabular-nums}
-.col{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.col{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 #widths{display:grid;grid-template-columns:repeat(5,1fr)}#widths input{width:100%;text-align:center}
-.note{color:var(--mut);font-size:11px;margin:4px 0 7px}
+.note{color:var(--mut);font-size:11px;line-height:1.5;margin:8px 0 12px}
 #dist button{padding:3px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
-.two>div+div{border-left:1px solid var(--line);padding-left:10px}
-.two h3,h3.sub{font-size:11px;margin:0 0 5px;font-weight:600;display:flex;gap:5px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.two>div+div{border-left:1px solid var(--line);padding-left:14px}
+.two h3,h3.sub{font-size:11px;margin:0 0 10px;font-weight:600;display:flex;gap:6px;align-items:center}
 .two input[type=color],.acc input[type=color]{width:100%;height:22px;padding:0;border:1px solid var(--line);background:none;margin-top:4px}
 .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
 .sw button{min-height:22px!important;height:22px;padding:0!important;border:1px solid var(--line)}
 .sw button.sel{outline:2px solid var(--acc);outline-offset:-1px;position:relative;box-shadow:inset 0 0 0 3px #fff}
-#lines{display:flex;flex-wrap:wrap;margin:6px 0}
+#lines{display:flex;flex-wrap:wrap;margin:10px 0 14px}
 #lines button{width:25px;padding:2px 0;font-size:11px}
 .wt{display:grid;grid-template-columns:16px 72px 1fr 22px;gap:6px;align-items:center;font-size:11px}
 .wt i{height:16px;border:1px solid var(--line)}.wt input{width:100%;accent-color:var(--acc)}.wt output{color:var(--mut);text-align:right}
 #health{font-size:11.5px;margin:2px 0 7px}
-#health p{margin:0 0 5px;padding:5px 6px;border-left:3px solid #2f8f5b;background:var(--bg)}
+#health p{margin:0 0 10px;padding:8px 9px;border-left:3px solid #2f8f5b;background:var(--bg)}
 #health p.warn{border-left-color:#e08a00}
 #saved{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:7px 0}
 #saved div{position:relative;background:var(--paste);display:flex;align-items:center}
@@ -100,13 +100,13 @@ h2 .ic{color:var(--acc)}
 <section>
  <h2><svg class="ic"><use href="#i-dice"/></svg>Caso</h2>
  <div class="row"><button id="rComp">Composizione</button><button id="rCol">Colori</button><button id="rAll">Tutto</button></div>
- <div class="row"><button id="undo" disabled>← Torna alla precedente</button></div>
+ <div class="row"><button id="undo" disabled>← Annulla ⌘Z</button><button id="redo" disabled>Ripristina ⇧⌘Z →</button></div>
  <p class="note">I colori vengono estratti con la gerarchia del brand: nero e arancione escono più spesso, poi blu scuro, poi gli altri.</p>
 </section>
 <section>
  <h2><svg class="ic"><use href="#i-format"/></svg>Formato</h2>
  <div class="row" id="formats"></div>
- <h2 style="margin-top:10px"><svg class="ic"><use href="#i-mode"/></svg>Modalità</h2>
+ <h2 style="margin-top:26px"><svg class="ic"><use href="#i-mode"/></svg>Modalità</h2>
  <div class="row"><button data-mode="fan">Ventaglio</button><button data-mode="boom">Esplosione</button></div>
 </section>
 <section>
@@ -115,6 +115,7 @@ h2 .ic{color:var(--acc)}
  <div class="note">Quanto è esterno: 1 pochissimo → 5 moltissimo</div>
  <div class="row" id="dist"></div>
  <div class="row"><label>X <input type="number" id="px" style="width:82px"></label><label style="text-align:right">Y <input type="number" id="py" style="width:82px"></label></div>
+ <div class="row"><button id="aim">Punta al centro tavola</button><button id="resetfp">Ripristina fuga</button></div>
  <label class="sl"><svg class="ic"><use href="#i-rot"/></svg>Rotazione<output></output><input type="range" id="axis" min="0" max="360" step="0.1"></label>
  <label class="sl" id="apUI"><svg class="ic"><use href="#i-angle"/></svg>Apertura del ventaglio<output></output><input type="range" id="ap" min="0.5" max="180" step="0.1"></label>
  <label class="col" id="fullUI"><input type="checkbox" id="full"> Giro completo (360°)</label>
@@ -123,7 +124,7 @@ h2 .ic{color:var(--acc)}
  <h2><svg class="ic"><use href="#i-num"/></svg>Numero di linee</h2>
  <div class="row" id="counts"></div>
  <label class="sl"><span></span>oppure un altro dispari<output></output><input type="range" id="n" min="1" max="101" step="2"></label>
- <h2 style="margin-top:12px"><svg class="ic"><use href="#i-weight"/></svg>Spessori</h2>
+ <h2 style="margin-top:30px"><svg class="ic"><use href="#i-weight"/></svg>Spessori</h2>
  <div class="row"><button data-th="fixed">Fissi</button><button data-th="param">Parametrici</button></div>
  <div id="fixedUI"><div id="widths"></div><p class="note">2 grosse, 2 medie, 1 sottile. Oltre le 5 linee la serie si ripete.</p>
   <label class="sl"><svg class="ic"><use href="#i-weight"/></svg>Scala spessori<output></output><input type="range" id="scale" min="0.02" max="3" step="0.01"></label></div>
@@ -184,7 +185,10 @@ h2 .ic{color:var(--acc)}
  <h2><svg class="ic"><use href="#i-down"/></svg>Esporta questa tavola</h2>
  <div class="row"><button id="svg">SVG</button><button id="copy">Copia SVG</button></div>
  <div class="row"><button id="png">PNG</button><button id="zip">PNG 3 formati</button></div>
- <p class="note">Figma: “Copia SVG” e poi ⌘V. Illustrator: apri il file .svg.</p>
+ <p class="note">Forme piene, ritagliate sulla tavola. Figma: “Copia SVG” e poi ⌘V. Illustrator: apri il file .svg.</p>
+ <h3 class="sub" style="margin-top:22px"><svg class="ic"><use href="#i-line"/></svg>Come stroke modificabili</h3>
+ <div class="row"><button id="stroke">SVG stroke</button><button id="copystroke">Copia stroke</button></div>
+ <p class="note">Ogni linea è un tracciato che parte dalla base e finisce nel punto di fuga, con lo spessore della base già impostato. Arrivano a spessore costante (l’SVG non salva il width profile): selezionale tutte e applica un profilo da 100% all’inizio a 0% alla fine per riavere le punte.</p>
  <textarea id="code" hidden readonly style="width:100%;height:90px"></textarea>
 </section>
 </aside>
@@ -249,6 +253,12 @@ function inner(s,click){
   o+=`<path ${click&&ry.i!=null?`data-i="${ry.i}" `:''}fill="${ry.c}" d="M${p.map(v=>v[0].toFixed(2)+' '+v[1].toFixed(2)).join('L')}Z"/>`});
  return o}
 function svgDoc(s){const [W,H]=dims(s);return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner(s)}</svg>`}
+function svgStroke(s){
+ const [W,H]=dims(s),x=s.px*W,y=s.py*H,far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(c=>Math.hypot(c[0]-x,c[1]-y)));
+ let o=s.transp?'':`<rect id="fondo" width="${W}" height="${H}" fill="${s.bg}"/>`;
+ rays(s).forEach((r,i)=>{const L=s.bleed?far*1.02/Math.cos(r.h):r.len,w=2*Math.tan(r.h)*L,a=r.a*D;
+  o+=`<path id="linea-${String(i+1).padStart(2,'0')}" fill="none" stroke="${r.c}" stroke-width="${w.toFixed(2)}" stroke-linecap="butt" d="M${(x+Math.cos(a)*L).toFixed(2)} ${(y+Math.sin(a)*L).toFixed(2)}L${x.toFixed(2)} ${y.toFixed(2)}"/>`});
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${o}</svg>`}
 function thumb(s){const [W,H]=dims(s);return `<svg viewBox="0 0 ${W} ${H}">${inner({...s,clip:true,transp:false})}</svg>`}
 
 let cam=null, view='edit', showOv=false;
@@ -339,7 +349,7 @@ function sync(){
  const boom=S.mode=='boom';
  $('full').checked=isFull(S);$('apUI').style.display=isFull(S)?'none':'';$('fullUI').hidden=!(boom||S.dir=='Centro'||isFull(S));
  $('lineCol').hidden=boom;$('boomNote').hidden=!boom;$('boomColors').hidden=!boom;
- $('undo').disabled=!hist.length;
+ $('undo').disabled=!hist.length&&JSON.stringify(S)==last;$('redo').disabled=!fut.length;track();
  const on=(sel,f)=>document.querySelectorAll(sel).forEach(b=>b.classList.toggle('on',f(b)));
  on('[data-mode]',b=>b.dataset.mode==S.mode);on('[data-th]',b=>b.dataset.th==S.th);on('[data-bleed]',b=>+b.dataset.bleed==S.bleed);
  on('#formats button',b=>b.textContent==S.fmt);on('#counts button',b=>+b.dataset.n==S.n);
@@ -367,8 +377,15 @@ function health(rs){
    if(S.accents.length&&contrast(S.acc,S.line)<1.6&&contrast(S.acc,S.bg)<2)out.push([1,'L’accento si distingue poco da linee e sfondo.'])}}
  $('health').replaceChildren(...out.map(([w,t])=>{const p=document.createElement('p');p.textContent=t;if(w)p.className='warn';return p}));
  $('fix').disabled=S.mode=='fan'?ovp<=2&&cov<=85:ovp<=40}
-let hist=[];
-function remember(){hist.push(structuredClone(S));if(hist.length>60)hist.shift()}
+let hist=[],fut=[],last=JSON.stringify(S),ht=null;
+function commit(){clearTimeout(ht);ht=null;const c=JSON.stringify(S);if(c==last)return;hist.push(last);if(hist.length>200)hist.shift();fut=[];last=c;$('undo').disabled=false}
+function track(){clearTimeout(ht);ht=setTimeout(()=>{if(drag)track();else commit()},350)}
+function remember(){commit()}
+function travel(from,to){commit();if(!from.length)return say(from===hist?'Niente da annullare':'Niente da ripristinare');
+ to.push(last);last=from.pop();const f=S.fmt;S=JSON.parse(last);sync();if(f!=S.fmt)fit()}
+addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey)return;const k=e.key.toLowerCase();
+ if(k!='z'&&k!='y')return;if(e.target.matches?.('textarea,input[type=number]'))return;
+ e.preventDefault();if(k=='y'||e.shiftKey)travel(fut,hist);else travel(hist,fut)});
 const HW=[32,28,18,7,7,6,6,2.5,2,2,2,1.5];
 function wpick(ok){const c=PAL.map((p,i)=>[p[1],ok(p[1])?HW[i]:0]);let v=Math.random()*c.reduce((a,x)=>a+x[1],0);for(const [h,w] of c){v-=w;if(w&&v<0)return h}return '#FF6200'}
 function randColors(){
@@ -404,6 +421,8 @@ $('dice').onclick=()=>set({seed:Math.random()*1000|0,orig:false});
 $('px').onchange=e=>set({px:e.target.value/dims(S)[0],dir:null,dist:null});$('py').onchange=e=>set({py:e.target.value/dims(S)[1],dir:null,dist:null});
 $('cbg').oninput=e=>set({bg:e.target.value});$('cline').oninput=e=>set({line:e.target.value});$('cacc').oninput=e=>set({acc:e.target.value,accents:S.accents.length?S.accents:[S.n>>1]});
 $('transp').onchange=e=>set({transp:e.target.checked});
+$('aim').onclick=()=>set({axis:aimAngle(S.px,S.py)});
+$('resetfp').onclick=()=>set(S.mode=='boom'?{...POS.Centro(),len:S.fmt=='1920×1080'?900:1050}:{px:1480/1080,py:1010/1920,axis:182.72,ap:23.3,scale:1,len:1483,dir:'Destra',dist:1});
 $('full').onchange=e=>set({ap:e.target.checked?360:120});
 $('showov').onchange=e=>{showOv=e.target.checked;draw()};
 $('fix').onclick=()=>{remember();
@@ -415,7 +434,7 @@ $('fix').onclick=()=>{remember();
 $('rComp').onclick=()=>{remember();set(randComp())};
 $('rCol').onclick=()=>{remember();set(randColors())};
 $('rAll').onclick=()=>{remember();Object.assign(S,randComp());set(randColors())};
-$('undo').onclick=()=>{if(hist.length){S=hist.pop();sync()}};
+$('undo').onclick=()=>travel(hist,fut);$('redo').onclick=()=>travel(fut,hist);
 $('prev').onclick=()=>set({seed:(S.seed+999)%1000,orig:false});$('next').onclick=()=>set({seed:(S.seed+1)%1000,orig:false});
 $('fit').onclick=()=>fit(true);$('home').onclick=()=>fit();
 
@@ -444,7 +463,9 @@ $('svg').onclick=()=>save(new Blob([svgDoc(S)],{type:'image/svg+xml'}),name(S)+'
 $('png').onclick=async()=>save(await pngBlob(S),name(S)+'.png');
 $('zip').onclick=async()=>{const z=new JSZip();for(const f in FORMATS){const s={...S,fmt:f};z.file(name(s)+'.png',await pngBlob(s))}
  save(await z.generateAsync({type:'blob'}),name(S)+'_3-formati.zip')};
-$('copy').onclick=async()=>{const t=svgDoc(S);try{await navigator.clipboard.writeText(t);say('SVG copiato: incolla in Figma con ⌘V')}
+$('stroke').onclick=()=>save(new Blob([svgStroke(S)],{type:'image/svg+xml'}),name(S)+'_stroke.svg');
+$('copy').onclick=()=>copySvg(svgDoc(S));$('copystroke').onclick=()=>copySvg(svgStroke(S));
+async function copySvg(t){try{await navigator.clipboard.writeText(t);say('SVG copiato: incolla in Figma con ⌘V')}
  catch{const c=$('code');c.hidden=false;c.value=t;c.select();say('Selezionato qui sotto: premi ⌘C')}};
 
 let lib=[];try{lib=JSON.parse(localStorage.getItem('rotopalco-lib')||'[]')}catch{}
